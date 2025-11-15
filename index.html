@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weight Loss / Gain & BMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      padding: 20px;
+    }
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #45a049; }
+    .result {
+      background: #e8ffe8;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>BMI & Weight Goal Calculator</h2>
+
+    <label>Gender</label>
+    <select id="gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label>Weight (kg)</label>
+    <input type="number" id="weight" placeholder="Enter weight" />
+
+    <label>Height (cm)</label>
+    <input type="number" id="height" placeholder="Enter height" />
+
+    <button onclick="calculateAll()">Calculate</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculateAll() {
+      const gender = document.getElementById('gender').value;
+      const weight = parseFloat(document.getElementById('weight').value);
+      const height = parseFloat(document.getElementById('height').value);
+
+      if (!weight || !height) {
+        document.getElementById('output').innerHTML = "Please enter weight and height";
+        return;
+      }
+
+      const heightM = height / 100;
+      const bmi = (weight / (heightM * heightM)).toFixed(2);
+
+      let category = "";
+      if (bmi < 18.5) category = "Underweight";
+      else if (bmi < 25) category = "Normal";
+      else if (bmi < 30) category = "Overweight";
+      else category = "Obese";
+
+      // TDEE simple formula
+      const TDEE = gender === "male" 
+        ? weight * 24 * 1.55
+        : weight * 22 * 1.55;
+
+      const weightLossCalories = Math.round(TDEE - 500);
+      const weightGainCalories = Math.round(TDEE + 300);
+
+      document.getElementById('output').innerHTML = `
+        <b>Your BMI:</b> ${bmi} (${category}) <br><br>
+        <b>Maintenance Calories (approx):</b> ${Math.round(TDEE)} kcal/day<br><br>
+        <b>To Lose Weight:</b> ${weightLossCalories} kcal/day<br>
+        <small>(safe loss: 0.5 kg per week)</small><br><br>
+        <b>To Gain Weight:</b> ${weightGainCalories} kcal/day<br>
+        <small>(safe gain: 0.25–0.5 kg per week)</small>
+      `;
+    }
+  </script>
+  <!-- Hero Section -->
+  <section style="text-align:center; margin-bottom:20px; padding:20px; background:#dfffe0; border-radius:10px;">
+    <h1>Welcome to Health Calculator</h1>
+    <p>Your simple tool for BMI, weight loss & weight gain goals.</p>
+  </section>
+
+  
+
+  <!-- Pages -->
+
+  <div id="home" style="display:block;">
+    <!-- Calculator already exists here -->
+  </div>
+
+  <div id="about" style="display:none; padding:15px; background:white; border-radius:8px;">
+    <h2>About Us</h2>
+    <p>We provide easy health tools to help you calculate BMI, weight gain and weight loss goals. Our mission is to make fitness understanding simple for everyone.</p>
+  </div>
+
+  <div id="privacy" style="display:none; padding:15px; background:white; border-radius:8px;">
+    <h2>Privacy Policy</h2>
+    <p>We respect your privacy. This calculator does not collect or store any personal data. All calculations happen on your device and are not sent anywhere.</p>
+  </div>
+
+  <div id="ads" style="display:none; padding:15px; background:white; border-radius:8px;">
+    <h2>Advertise With Us</h2>
+    <p>You can display your ads or promotional banners here. Contact us at: <b>yourmail@example.com</b></p>
+  </div>
+
+  <!-- Contact Page -->
+  <div id="contact" style="display:none; padding:15px; background:white; border-radius:8px;">
+    <h2>Contact Us</h2>
+    <p>If you have any questions or feedback, feel free to contact us at:</p>
+    <p><b>Email:</b> yourmail@example.com</p>
+  </div>
+
+  <!-- Testimonials -->
+  <div id="testimonials" style="display:none; padding:15px; background:white; border-radius:8px; margin-top:15px;">
+    <h2>Testimonials</h2>
+    <p>"This calculator really helped me understand my fitness goals!" – User A</p>
+    <p>"Very simple and useful tool for daily use." – User B</p>
+  </div>
+
+  <!-- Footer -->
+  <footer style="text-align:center; margin-top:30px; padding:15px; background:#eee; border-radius:10px;">
+    <p>© 2025 Health Calculator. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showPage(page) {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('about').style.display = 'none';
+      document.getElementById('privacy').style.display = 'none';
+      document.getElementById('ads').style.display = 'none';
+      document.getElementById(page).style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
